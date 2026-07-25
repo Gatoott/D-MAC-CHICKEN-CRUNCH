@@ -1,0 +1,307 @@
+/* ================= PENGATURAN UMUM ================= */
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #FFFCF5;
+    font-family: "Poppins", sans-serif; /* Setup font utama agar tidak perlu ditulis berulang */
+}
+
+/* ================= NAVBAR ================= */
+nav {
+    background-color: #d12027; /* Merah D'Mac */
+    width: 100%;
+    display: flex;
+    box-sizing: border-box;
+    align-items: center;
+    padding: 10px 20px;
+}
+
+nav img {
+    width: auto;
+    height: 60px; /* Dikecilkan sedikit agar lebih proporsional */
+    margin-right: 15px;
+}
+
+.bungkus-teks p {
+    margin: 0;
+}
+
+.bungkus-teks .teks1 {
+    font-weight: 800;
+    color: white;
+    font-size: 18px;
+}
+
+.bungkus-teks .teks2 {
+    font-weight: 400;
+    color: white;
+    font-size: 13px;
+}
+
+/* ================= TATA LETAK UTAMA ================= */
+.tata-letak-utama {
+    display: flex;
+    padding: 20px 30px; /* Jarak dari pinggir layar */
+    gap: 30px; /* Jarak antara kiri (menu) dan kanan (kasir) */
+    align-items: flex-start;
+}
+
+.area-kiri {
+    flex: 7; /* Menu mengambil 70% layar */
+}
+
+.area-kanan {
+    flex: 3; /* Panel kasir mengambil 30% layar */
+    min-width: 320px;
+}
+
+/* ================= SEARCH BAR ================= */
+.cont-search-bar {
+    background-color: white;
+    border: 1px solid #c9c6bd; 
+    width: 100%; 
+    display: flex; 
+    align-items: center;
+    padding: 10px 15px; 
+    border-radius: 8px; 
+    box-sizing: border-box;
+    margin-bottom: 20px;
+}
+
+.cont-search-bar input {
+    border: none;
+    outline: none;
+    background: transparent;
+    width: 100%;
+    margin-left: 10px;
+    font-family: "Poppins", sans-serif;
+    font-size: 14px;
+}
+
+.cont-search-bar i {
+    font-size: 20px;
+    color: #888;
+}
+
+/* ================= KATEGORI MENU (BENTUK PIL) ================= */
+.kategori-menu {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+    margin-bottom: 20px;
+    overflow-x: auto;
+}
+
+.kategori-menu::-webkit-scrollbar {
+    display: none; /* Menyembunyikan scrollbar bawaan */
+}
+
+.btn-kategori {
+    background-color: white;
+    border: 1px solid #d4d2cc;
+    color: #5c5c5c;
+    padding: 8px 24px;
+    border-radius: 50px; /* Membuat bentuk pil */
+    font-family: "Poppins", sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+
+.btn-kategori.aktif {
+    background-color: #d12027;
+    color: white;
+    border-color: #d12027;
+}
+
+/* ================= GRID KOTAK MENU ================= */
+.cont-menu {
+    display: flex;
+    flex-wrap: wrap; /* Otomatis turun baris jika penuh */
+    gap: 20px;
+    width: 100%;
+}
+
+.card-menu {
+    background-color: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 16px;
+    padding: 12px;
+    width: 170px;
+    box-sizing: border-box;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.03);
+}
+
+.bungkus-gambar {
+    background-color: #fceaea; /* Pink muda */
+    border-radius: 12px;
+    height: 140px;
+    position: relative; /* Patokan tombol plus */
+    display: flex; 
+    justify-content: center;
+    align-items: center;
+}
+
+.icon-placeholder {
+    font-size: 40px;
+    color: #f5baba;
+}
+
+/* Tombol Plus Kuning */
+.btn-plus {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background-color: #fbc02d;
+    color: #4a4a4a;
+    border: none;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+}
+
+.btn-plus:hover {
+    background-color: #f9a825;
+}
+
+/* Teks Info Menu */
+.bungkus-info {
+    margin-top: 12px;
+}
+
+.nama-menu {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: #333;
+    line-height: 1.3;
+}
+
+.harga-menu {
+    margin: 6px 0 0 0;
+    font-size: 14px;
+    font-weight: 700;
+    color: #a81a1a;
+}
+
+/* ================= PANEL PESANAN (KANAN) ================= */
+.panel-pesanan {
+    background: white;
+    border-radius: 16px;
+    border: 1px solid #e0e0e0;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.header-pesanan {
+    background-color: #d12027;
+    color: white;
+    padding: 15px 20px;
+}
+
+.header-pesanan .teks-kecil {
+    margin: 0;
+    font-size: 11px;
+    opacity: 0.9;
+}
+
+.header-pesanan .teks-besar {
+    margin: 4px 0 0 0;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.body-pesanan {
+    padding: 20px;
+}
+
+/* Item Pesanan */
+.item-pesanan {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.info-item .nama-item {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: #333;
+}
+
+.info-item .harga-satuan {
+    margin: 4px 0 0 0;
+    font-size: 11px;
+    color: #888;
+}
+
+.total-harga-item {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: #333;
+}
+
+/* Garis Pemisah & Ringkasan Total */
+.garis-putus {
+    border: none;
+    border-top: 1px dashed #c9c6bd;
+    margin: 20px 0;
+}
+
+.baris-ringkasan {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #555;
+    margin-bottom: 8px;
+}
+
+.baris-ringkasan p {
+    margin: 0;
+}
+
+.total-akhir {
+    font-size: 15px;
+    font-weight: 700;
+    color: #333;
+    margin-top: 16px;
+}
+
+.harga-total-akhir {
+    color: #d12027;
+    font-size: 16px;
+}
+
+/* Tombol Bayar Kuning */
+.btn-bayar {
+    width: 100%;
+    background-color: #fbc02d;
+    color: #4a4a4a;
+    border: none;
+    padding: 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    margin-top: 24px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    font-family: "Poppins", sans-serif;
+    transition: background-color 0.2s;
+}
+
+.btn-bayar:hover {
+    background-color: #f9a825;
+}
