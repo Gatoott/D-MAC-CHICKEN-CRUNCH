@@ -1,0 +1,55 @@
+@import '../../../../vendor/filament/filament/resources/css/theme.css';
+/* 
+@source '../../../../app/Filament*';
+@source '../../../../resources/views/filament*';
+@import '/vendor/filament/filament/resources/css/theme.css'; */
+
+@import '/vendor/filament/filament/resources/css/theme.css';
+
+/* Topbar merah */
+.fi-topbar {
+    background-color: #C41E1E !important;
+}
+
+.fi-topbar nav a,
+.fi-topbar nav button,
+.fi-topbar nav svg {
+    color: #ffffff !important;
+}
+
+.fi-topbar .fi-logo,
+.fi-topbar {
+    color: #ffffff !important;
+}
+
+/* Search bar di topbar - kasih background semi transparan + border biar nyatu */
+.fi-global-search-field {
+    background-color: rgb(255, 255, 255) !important;
+    border-color: rgba(255, 255, 255, 0.808) !important;
+    border-radius: 7px;
+    border: none;
+}
+
+.fi-ac fi-align-start{
+    color: #4a4a4a !important;
+}
+
+.fi-topbar .fi-input-wrapper input {
+    color: #ffffff !important;
+}
+
+.fi-topbar .fi-input-wrapper input::placeholder {
+    color: rgba(255, 255, 255, 0.7) !important;
+}
+
+.fi-topbar .fi-input-wrapper svg {
+    color: rgba(255, 255, 255, 0.8) !important;
+}
+
+.fi-brand {
+    display: inline !important;
+    visibility: visible !important;
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+}

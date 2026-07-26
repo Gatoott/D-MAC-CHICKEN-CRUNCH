@@ -33,7 +33,7 @@ class Login extends BaseLogin
         $response = parent::authenticate();
 
         if (! $response) {
-            return null; // login gagal (password salah dll), biarkan Filament tampilkan errornya
+            return null; 
         }
 
         $user = Filament::auth()->user();
