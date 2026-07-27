@@ -24,7 +24,6 @@
         </div>
     </nav>
 
-    <!-- TATA LETAK UTAMA (KIRI & KANAN) -->
     <div class="tata-letak-utama">
         
         <!-- ================= BAGIAN KIRI (MENU & PENCARIAN) ================= -->
@@ -40,6 +39,7 @@
             <div class="kategori-menu">
                 <button class="btn-kategori aktif">Semua</button>
                 <button class="btn-kategori">Ayam goreng</button>
+                <button class="btn-kategori">Spaghetti</button>
                 <button class="btn-kategori">Paket</button>
                 <button class="btn-kategori">Minuman</button>
                 <button class="btn-kategori">Snack</button>
@@ -113,16 +113,13 @@
         <!-- ================= BAGIAN KANAN (DETAIL PESANAN) ================= -->
         <div class="area-kanan">
             <div class="panel-pesanan">
-                <!-- Header Merah -->
                 <div class="header-pesanan">
                     <p class="teks-kecil">Pesanan #124 - Dine in Meja 4</p>
                     <p class="teks-besar">Pesanan Anda</p>
                 </div>
 
-                <!-- Isi Panel -->
                 <div class="body-pesanan">
                     
-                    <!-- Daftar Pesanan -->
                     <div class="item-pesanan">
                         <div class="info-item">
                             <p class="nama-item">Ayam Original 1pc</p>
@@ -149,7 +146,6 @@
 
                     <hr class="garis-putus">
 
-                    <!-- Ringkasan -->
                     <div class="ringkasan">
                         <div class="baris-ringkasan">
                             <p>Subtotal</p>
@@ -165,7 +161,6 @@
                         </div>
                     </div>
 
-                    <!-- Tombol Lanjut -->
                     <button class="btn-bayar">
                         Lanjut ke pembayaran 
                         <i class='bx bx-chevron-right'></i>
