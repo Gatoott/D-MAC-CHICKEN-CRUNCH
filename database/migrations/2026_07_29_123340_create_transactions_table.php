@@ -11,13 +11,12 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('sale_items', function (Blueprint $table) {
+        Schema::create('transactions', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('sale_id')->constrained('sales', 'id')->cascadeOnDelete();
-            $table->foreignId('product_id')->constrained('products', 'id')->cascadeOnDelete();
-            $table->integer('qty');
-            $table->bigInteger('price');
-            $table->bigInteger('subtotal');
+            $table->string('kode_transaksi')->unique();
+            $table->foreignId('user_id')->constrained(); 
+            $table->decimal('total', 12, 2);
+            $table->string('metode_pembayaran');
             $table->timestamps();
         });
     }
@@ -27,6 +26,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('sale_items');
+        Schema::dropIfExists('transactions');
     }
 };

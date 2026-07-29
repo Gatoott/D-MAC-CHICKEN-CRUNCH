@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Str;
 
 #[Fillable(['category_id', 'photo', 'name', 'price', 'stock', 'description', 'status'])]
 class Product extends Model
@@ -15,6 +16,9 @@ class Product extends Model
     protected static function booted(): void
     {
         static::saving(function (Product $product) {
+            if (empty($product->slug)) {
+                $product->slug = Str::slug($product->name);
+            }
             if ($product->stock <= 0) {
                 // stock habis -> paksa nonaktif, gak peduli admin set apa
                 $product->status = false;
