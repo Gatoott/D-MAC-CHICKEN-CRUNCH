@@ -2,12 +2,15 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Str;
 
-#[Fillable(['category_id', 'photo', 'name', 'price', 'stock', 'description', 'status'])]
 class Product extends Model
 {
+    protected $fillable = [
+        'category_id', 'photo', 'name', 'price', 'stock', 'description', 'status', 'slug'
+    ];
+
     public function category() {
         return $this->belongsTo(Category::class);
     }
@@ -15,14 +18,26 @@ class Product extends Model
     protected static function booted(): void
     {
         static::saving(function (Product $product) {
+            // generate slug otomatis dari nama produk
+            if (empty($product->slug) || $product->isDirty('name')) {
+                $baseSlug = Str::slug($product->name);
+                $slug = $baseSlug;
+                $counter = 1;
+
+                // pastikan slug unik, kalau sudah ada tambahkan angka di belakang
+                while (static::where('slug', $slug)->where('id', '!=', $product->id ?? 0)->exists()) {
+                    $slug = $baseSlug . '-' . $counter;
+                    $counter++;
+                }
+
+                $product->slug = $slug;
+            }
+
             if ($product->stock <= 0) {
-                // stock habis -> paksa nonaktif, gak peduli admin set apa
                 $product->status = false;
             } elseif ($product->isDirty('stock') && $product->getOriginal('stock') <= 0) {
-                // stock baru masuk lagi (sebelumnya 0, sekarang > 0) -> otomatis aktifkan lagi
                 $product->status = true;
             }
-            // kalau stock > 0 dan bukan baru restock, status mengikuti apapun yang di-set admin (manual override berlaku)
         });
     }
 }

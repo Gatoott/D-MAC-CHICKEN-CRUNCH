@@ -41,7 +41,7 @@ class AuthController extends Controller
         {
             return match ($user->role) {
                 UserRole::Admin => redirect('/admin'),
-                UserRole::Kasir => redirect()->route('kasir'),
+                UserRole::Kasir => redirect()->route('kasir.index'),
                 default => redirect('/'),
             };
         }

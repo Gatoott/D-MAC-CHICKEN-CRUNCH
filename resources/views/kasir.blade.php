@@ -45,67 +45,28 @@
                 <button class="btn-kategori">Snack</button>
             </div>
 
-            <!-- Daftar Menu -->
-            <div class="cont-menu">
-                <!-- Card 1 -->
+            <!-- ================= DAFTAR MENU (KIRI) ================= -->
+            <div class="cont-menu"> 
+                @foreach($products as $menu)
                 <div class="card-menu">
-                    <div class="bungkus-gambar">
-                        <i class='bx bx-image-alt icon-placeholder'></i> 
-                        <button class="btn-plus">+</button>
-                    </div>
-                    <div class="bungkus-info">
-                        <p class="nama-menu">Ayam Original 1pc</p>
-                        <p class="harga-menu">Rp 18.000</p>
-                    </div>
-                </div>
-                
-                <!-- Card 2 -->
-                <div class="card-menu">
-                    <div class="bungkus-gambar">
-                        <i class='bx bx-image-alt icon-placeholder'></i> 
-                        <button class="btn-plus">+</button>
-                    </div>
-                    <div class="bungkus-info">
-                        <p class="nama-menu">Ayam Spicy 1pc</p>
-                        <p class="harga-menu">Rp 20.000</p>
-                    </div>
-                </div>
+                    
+                    <div class="bungkus-gambar" style="position: relative;">
+                        
+                        <img src="{{ asset('storage/' . $menu->photo) }}" alt="{{ $menu->name }}" style="width: 100%; height: 100%; object-fit: cover; border-radius: 10px;">                        
+                        
+                        <form action="{{ route('kasir.add', $menu->id) }}" method="POST" style="position: absolute; top: 10px; right: 10px; z-index: 99;">
+                            @csrf
+                            <button type="submit" class="btn-plus">+</button>
+                        </form>
 
-                <!-- Card 3 -->
-                <div class="card-menu">
-                    <div class="bungkus-gambar">
-                        <i class='bx bx-image-alt icon-placeholder'></i> 
-                        <button class="btn-plus">+</button>
                     </div>
-                    <div class="bungkus-info">
-                        <p class="nama-menu">Paket Nasi + Ayam</p>
-                        <p class="harga-menu">Rp 25.000</p>
-                    </div>
-                </div>
 
-                <!-- Card 4 -->
-                <div class="card-menu">
-                    <div class="bungkus-gambar">
-                        <i class='bx bx-image-alt icon-placeholder'></i> 
-                        <button class="btn-plus">+</button>
-                    </div>
                     <div class="bungkus-info">
-                        <p class="nama-menu">Es Teh Manis</p>
-                        <p class="harga-menu">Rp 6.000</p>
+                        <p class="nama-menu">{{ $menu->name }}</p>
+                        <p class="harga-menu">Rp {{ number_format($menu->price, 0, ',', '.') }}</p>
                     </div>
                 </div>
-
-                <!-- Card 5 -->
-                <div class="card-menu">
-                    <div class="bungkus-gambar">
-                        <i class='bx bx-image-alt icon-placeholder'></i> 
-                        <button class="btn-plus">+</button>
-                    </div>
-                    <div class="bungkus-info">
-                        <p class="nama-menu">Kentang Goreng</p>
-                        <p class="harga-menu">Rp 12.000</p>
-                    </div>
-                </div>
+                @endforeach
             </div>
 
         </div>
@@ -120,52 +81,42 @@
 
                 <div class="body-pesanan">
                     
-                    <div class="item-pesanan">
-                        <div class="info-item">
-                            <p class="nama-item">Ayam Original 1pc</p>
-                            <p class="harga-satuan">2 x Rp 18.000</p>
+                    @if(empty($cart))
+                        <p style="text-align:center; margin-top:30px; color:#888;">Belum ada pesanan di keranjang.</p>
+                    @else
+                        @foreach($cart as $id => $item)
+                        <div class="item-pesanan">
+                            <div class="info-item">
+                                <p class="nama-item">{{ $item['name'] }}</p>
+                                <p class="harga-satuan">{{ $item['qty'] }} x Rp {{ number_format($item['price'], 0, ',', '.') }}</p>
+                            </div>
+                            <p class="total-harga-item">Rp {{ number_format($item['price'] * $item['qty'], 0, ',', '.') }}</p>
                         </div>
-                        <p class="total-harga-item">Rp 36.000</p>
-                    </div>
-                    
-                    <div class="item-pesanan">
-                        <div class="info-item">
-                            <p class="nama-item">Es Teh Manis</p>
-                            <p class="harga-satuan">2 x Rp 6.000</p>
-                        </div>
-                        <p class="total-harga-item">Rp 12.000</p>
-                    </div>
+                        @endforeach
 
-                    <div class="item-pesanan">
-                        <div class="info-item">
-                            <p class="nama-item">Kentang Goreng</p>
-                            <p class="harga-satuan">1 x Rp 12.000</p>
-                        </div>
-                        <p class="total-harga-item">Rp 12.000</p>
-                    </div>
+                        <hr class="garis-putus">
 
-                    <hr class="garis-putus">
+                        <div class="ringkasan">
+                            <div class="baris-ringkasan">
+                                <p>Subtotal</p>
+                                <p>Rp {{ number_format($subtotal, 0, ',', '.') }}</p>
+                            </div>
+                            <div class="baris-ringkasan">
+                                <p>Pajak 10%</p>
+                                <p>Rp {{ number_format($pajak, 0, ',', '.') }}</p>
+                            </div>
+                            <div class="baris-ringkasan total-akhir">
+                                <p>Total</p>
+                                <p class="harga-total-akhir">Rp {{ number_format($totalAkhir, 0, ',', '.') }}</p>
+                            </div>
+                        </div>
 
-                    <div class="ringkasan">
-                        <div class="baris-ringkasan">
-                            <p>Subtotal</p>
-                            <p>Rp 60.000</p>
-                        </div>
-                        <div class="baris-ringkasan">
-                            <p>Pajak 10%</p>
-                            <p>Rp 6.000</p>
-                        </div>
-                        <div class="baris-ringkasan total-akhir">
-                            <p>Total</p>
-                            <p class="harga-total-akhir">Rp 66.000</p>
-                        </div>
-                    </div>
+                        <button class="btn-bayar">
+                            Lanjut ke pembayaran 
+                            <i class='bx bx-chevron-right'></i>
+                        </button>
+                    @endif
 
-                    <button class="btn-bayar">
-                        Lanjut ke pembayaran 
-                        <i class='bx bx-chevron-right'></i>
-                    </button>
-                    
                 </div>
             </div>
         </div>
