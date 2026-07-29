@@ -3,6 +3,8 @@
 namespace App\Providers\Filament;
 
 use App\Filament\Pages\Login;
+use App\Filament\Widgets\SalesChartWidget;
+use App\Filament\Widgets\TransactionStatsWidget;
 use App\Http\Middleware\RedirectFilamentLogout;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
@@ -47,6 +49,8 @@ class AdminPanelProvider extends PanelProvider
             ->widgets([
                 // AccountWidget::class,
                 // FilamentInfoWidget::class,
+                TransactionStatsWidget::class,
+                SalesChartWidget::class,
             ])
             ->middleware([
                 EncryptCookies::class,
