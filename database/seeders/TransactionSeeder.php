@@ -20,7 +20,7 @@ class TransactionSeeder extends Seeder
             return;
         }
 
-        $jumlahTransaksi = 50;
+        $jumlahTransaksi = 20;
         $metodePembayaran = ['cash', 'qris', 'debit'];
 
         for ($i = 1; $i <= $jumlahTransaksi; $i++) {
@@ -42,7 +42,7 @@ class TransactionSeeder extends Seeder
 
             foreach ($randomProducts as $product) {
                 $qty = rand(1, 3);
-                $harga = $product->price; // wajib ada, sesuai schema (unsignedBigInteger, not nullable)
+                $harga = $product->price; 
                 $subtotal = $qty * $harga;
 
                 TransactionItem::create([

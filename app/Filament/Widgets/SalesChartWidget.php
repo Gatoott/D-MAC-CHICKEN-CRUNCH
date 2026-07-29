@@ -25,7 +25,7 @@ class SalesChartWidget extends ChartWidget
         return [
             'datasets' => [
                 [
-                    'label' => 'Omzet',
+                    'label' => 'Omset',
                     'data' => $data,
                     'borderColor' => '#22c55e',
                 ],
@@ -37,5 +37,16 @@ class SalesChartWidget extends ChartWidget
     protected function getType(): string
     {
         return 'line';
+    }
+
+    protected function getOptions(): ?array
+    {
+        return [
+            'plugins' => [
+                'legend' => [
+                    'display' => false, // Set ke false untuk menghilangkan tulisan/legend di bawah
+                ],
+            ],
+        ];
     }
 }
