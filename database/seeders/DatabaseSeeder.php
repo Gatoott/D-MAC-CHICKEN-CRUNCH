@@ -14,13 +14,9 @@ class DatabaseSeeder extends Seeder
      * Seed the application's database.
      */
     public function run(): void
-    {
-        // User::factory(10)->create();
-
-        User::factory()->create([
-            'username' => 'example',
-            'password' => 'example',
-            'role' => 'admin'
-        ]);
-    }
+{
+    $this->call([
+        ProductSeeder::class,
+    ]);
+}
 }

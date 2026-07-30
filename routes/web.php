@@ -11,6 +11,5 @@ Route::post('/login', [AuthController::class, 'login'])->name('login.post');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout-kasir');
 
 Route::middleware('auth')->group(function () {
-    Route::get('/kasir', [KasirController::class, 'index'])->name('kasir.index');
-    Route::post('/kasir/add/{id}', [KasirController::class, 'addToCart'])->name('kasir.add');
+    Route::livewire('/kasir', 'pages::kasir')->name('kasir.index');
 });

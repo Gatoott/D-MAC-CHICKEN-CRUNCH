@@ -21,6 +21,13 @@
             <p class="teks1">D'mac Chicken Crunch</p>
             <p class="teks2">Nama Kasir - Soreang</p>
         </div>
+
+        <form action="{{  route('logout-kasir') }}" method="post" style="margin-left: auto">
+            @csrf
+            <button type="submit" class="btn-logout">
+                <i class="bx bx-log-out"></i> Logout
+            </button>
+        </form>
     </nav>
 
     {{ $slot }}

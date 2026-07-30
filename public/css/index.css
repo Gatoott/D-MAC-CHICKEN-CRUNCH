@@ -305,3 +305,25 @@ nav img {
 .btn-bayar:hover {
     background-color: #f9a825;
 }
+
+.btn-logout {
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+}
+
+.btn-logout:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+nav {
+    display: flex;
+    align-items: center;
+}
