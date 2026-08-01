@@ -12,6 +12,9 @@
 
     <title>Kasir - D'Mac Chicken Crunch</title>
     @livewireStyles
+    <script type="text/javascript"
+            src="https://app.{{ config('midtrans.is_production') ? '' : 'sandbox.' }}midtrans.com/snap/snap.js"
+            data-client-key="{{ config('midtrans.client_key') }}"></script>
 </head>
 <body>
 
@@ -19,10 +22,15 @@
         <img src="{{ asset('img/DmacLogo.png') }}" alt="Logo">
         <div class="bungkus-teks">
             <p class="teks1">D'mac Chicken Crunch</p>
-            <p class="teks2">Nama Kasir - Soreang</p>
+            <p class="teks2">{{ Auth::user()->name ?? 'Kasir' }} - Soreang</p>
         </div>
 
-        <form action="{{  route('logout-kasir') }}" method="post" style="margin-left: auto">
+        <div class="realtime-clock" style="margin-left: auto; margin-right: 15px; font-weight: 600; color: #2d3748; display: flex; align-items: center; gap: 6px; font-size: 14px; background: #ffffff; padding: 6px 14px; border-radius: 8px; border: 1px solid #e2e8f0; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+            <i class='bx bx-time-five' style="font-size: 18px; color: #d62828;"></i>
+            <span id="live-clock-time">--:--:-- WIB</span>
+        </div>
+
+        <form action="{{  route('logout-kasir') }}" method="post" style="margin-left: 0">
             @csrf
             <button type="submit" class="btn-logout">
                 <i class="bx bx-log-out"></i> Logout
@@ -31,6 +39,22 @@
     </nav>
 
     {{ $slot }}
+
+    <script>
+        function updateRealtimeClock() {
+            const now = new Date();
+            const timeOptions = { timeZone: 'Asia/Jakarta', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false };
+            const dateOptions = { timeZone: 'Asia/Jakarta', day: 'numeric', month: 'short', year: 'numeric' };
+            const timeStr = now.toLocaleTimeString('id-ID', timeOptions).replace(/\./g, ':');
+            const dateStr = now.toLocaleDateString('id-ID', dateOptions);
+            const clockEl = document.getElementById('live-clock-time');
+            if (clockEl) {
+                clockEl.textContent = `${dateStr} ${timeStr} WIB`;
+            }
+        }
+        setInterval(updateRealtimeClock, 1000);
+        document.addEventListener('DOMContentLoaded', updateRealtimeClock);
+    </script>
 
     @livewireScripts
 </body>

@@ -15,8 +15,20 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
 {
-    $this->call([
-        ProductSeeder::class,
+    // $this->call([
+    //     ProductSeeder::class,
+    // ]);
+
+    User::create([
+        'username' => 'admin',
+        'password' => 'admin',
+        'role' => 'admin'
+        ]);
+        
+        User::create([
+            'username' => 'kasir',
+            'password' => 'kasir',
+            'role' => 'kasir'
     ]);
 }
 }

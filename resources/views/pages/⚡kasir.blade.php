@@ -3,11 +3,18 @@
 use Livewire\Component;
 use App\Models\Product;
 use App\Models\Category;
+use App\Models\Transaction;
+use App\Models\TransactionItem;
+use App\Services\MidtransService;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Auth;
 
 new class extends Component {
 
     public array $cart = [];
     public ?int $selectedCategory = null;
+    public string $search = '';
+    public ?string $errorMessage = null;
 
     public function mount()
     {
@@ -17,13 +24,6 @@ new class extends Component {
     public function filterKategori($categoryId = null)
     {
         $this->selectedCategory = $categoryId;
-    }
-
-    public function getProductsProperty()
-    {
-        return Product::when($this->selectedCategory, function ($query) {
-            $query->where('category_id', $this->selectedCategory);
-        })->get();
     }
 
     public function addToCart($id)
@@ -69,19 +69,99 @@ new class extends Component {
             return;
         }
 
-        if ($this -> cart[$id]['qty'] > 1){
-            $this -> cart[$id]['qty'] --;
-        }else {
-            unset ($this -> cart [$id]);
-        } 
-        
-        session()->put('cart', $this -> cart);
+        if ($this->cart[$id]['qty'] > 1){
+            $this->cart[$id]['qty']--;
+        } else {
+            unset($this->cart[$id]);
+        }
 
+        session()->put('cart', $this->cart);
     }
 
-    public function removeItem($id){
+    public function removeItem($id)
+    {
         unset($this->cart[$id]);
-        session() -> put('cart', $this -> cart);
+        session()->put('cart', $this->cart);
+    }
+
+    public function checkoutMidtrans(MidtransService $midtransService)
+    {
+        $this->errorMessage = null;
+
+        if (empty($this->cart)) {
+            $this->errorMessage = 'Keranjang belanja masih kosong!';
+            return;
+        }
+
+        try {
+            $kodeTransaksi = 'TRX-' . now('Asia/Jakarta')->format('YmdHis') . '-' . rand(100, 999);
+            $userId = Auth::id() ?? 1;
+
+            $transaction = DB::transaction(function () use ($kodeTransaksi, $userId) {
+                $trx = Transaction::create([
+                    'kode_transaksi' => $kodeTransaksi,
+                    'user_id' => $userId,
+                    'total' => $this->totalAkhir,
+                    'metode_pembayaran' => 'midtrans',
+                    'status' => Transaction::STATUS_PENDING,
+                ]);
+
+                foreach ($this->cart as $productId => $item) {
+                    TransactionItem::create([
+                        'transaction_id' => $trx->id,
+                        'product_id'     => $productId,
+                        'qty'            => $item['qty'],
+                        'harga'          => $item['price'],
+                        'subtotal'       => $item['price'] * $item['qty'],
+                    ]);
+                }
+
+                return $trx;
+            });
+
+            $snapData = $midtransService->createSnapToken($transaction);
+            $snapToken = $snapData['snap_token'];
+
+            // Empty cart after successful Snap Token creation
+            $this->cart = [];
+            session()->forget('cart');
+
+            // Trigger Midtrans Snap Popup directly via Livewire JS execution
+            $receiptUrl = route('receipt.show', $transaction->kode_transaksi);
+            $this->js("
+                if (window.snap) {
+                    window.snap.pay('{$snapToken}', {
+                        onSuccess: function(result) {
+                            window.location.href = '{$receiptUrl}';
+                        },
+                        onPending: function(result) {
+                            window.location.href = '{$receiptUrl}';
+                        },
+                        onError: function(result) {
+                            alert('Pembayaran Gagal / Dibatalkan!');
+                        },
+                        onClose: function() {
+                            // User menutup popup tanpa menyelesaikan
+                        }
+                    });
+                } else {
+                    alert('SDK Midtrans Snap belum termuat. Pastikan MIDTRANS_CLIENT_KEY telah dikonfigurasi di file .env');
+                }
+            ");
+        } catch (\Exception $e) {
+            $this->errorMessage = 'Gagal memproses transaksi: ' . $e->getMessage();
+        }
+    }
+
+    public function getProductsProperty()
+    {
+        return Product::when($this->selectedCategory, function ($query) {
+            $query->where('category_id', $this->selectedCategory);
+        })
+        ->when($this->search, function ($query) {
+            $query->where('name', 'like', '%' . $this->search . '%');
+        })
+        ->get();
     }
 
 }; ?>
@@ -91,7 +171,8 @@ new class extends Component {
     <div class="area-kiri">
         <div class="cont-search-bar">
             <i class="bx bx-search"></i>
-            <input type="text" placeholder="Cari menu...">
+            <input type="text" placeholder="Cari menu..." wire:model.live.debounce.400ms="search">
+            <i class="bx bx-loader-alt bx-spin" wire:loading wire:target="search" style="margin-left: 6px;"></i>
         </div>
 
         <div class="kategori-menu">
@@ -131,9 +212,16 @@ new class extends Component {
     <div class="area-kanan">
         <div class="panel-pesanan">
             <div class="header-pesanan">
-                <p class="teks-kecil">Pesanan #124 - Dine in Meja 4</p>
+                <p class="teks-kecil">Pesanan Kasir</p>
                 <p class="teks-besar">Pesanan Anda</p>
             </div>
+
+            @if($errorMessage)
+                <div style="margin: 10px 15px; padding: 10px; background-color: #ffe6e6; color: #d62828; border-radius: 8px; font-size: 13px;">
+                    {{ $errorMessage }}
+                </div>
+            @endif
+
             <div class="body-pesanan">
                 @if(empty($cart))
                     <p style="text-align:center; margin-top:30px; color:#888;">Belum ada pesanan di keranjang.</p>
@@ -164,7 +252,10 @@ new class extends Component {
                         <div class="baris-ringkasan"><p>Pajak 10%</p><p>Rp {{ number_format($this->pajak, 0, ',', '.') }}</p></div>
                         <div class="baris-ringkasan total-akhir"><p>Total</p><p class="harga-total-akhir">Rp {{ number_format($this->totalAkhir, 0, ',', '.') }}</p></div>
                     </div>
-                    <button class="btn-bayar">Lanjut ke pembayaran <i class='bx bx-chevron-right'></i></button>
+                    <button type="button" wire:click="checkoutMidtrans" wire:loading.attr="disabled" class="btn-bayar">
+                        <span wire:loading.remove>Bayar dengan Midtrans <i class='bx bx-credit-card'></i></span>
+                        <span wire:loading>Memproses Payment... <i class='bx bx-loader-alt bx-spin'></i></span>
+                    </button>
                 @endif
             </div>
         </div>

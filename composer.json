@@ -11,6 +11,7 @@
         "laravel/framework": "^13.8",
         "laravel/tinker": "^3.0",
         "livewire/livewire": "^4.3",
+        "midtrans/midtrans-php": "^2.6",
         "symfony/console": "^7.0"
     },
     "require-dev": {

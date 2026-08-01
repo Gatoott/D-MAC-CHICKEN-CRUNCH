@@ -15,6 +15,11 @@ class Product extends Model
         return $this->belongsTo(Category::class);
     }
 
+    public function transactionItems()
+    {
+        return $this->hasMany(TransactionItem::class);
+    }
+
     protected static function booted(): void
     {
         static::saving(function (Product $product) {
@@ -33,6 +38,9 @@ class Product extends Model
                 $product->slug = $slug;
             }
 
+            if (empty($product->slug)) {
+                $product->slug = Str::slug($product->name);
+            }
             if ($product->stock <= 0) {
                 $product->status = false;
             } elseif ($product->isDirty('stock') && $product->getOriginal('stock') <= 0) {
