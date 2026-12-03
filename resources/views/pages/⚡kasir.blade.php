@@ -194,16 +194,17 @@ new class extends Component {
         <div class="cont-menu">
             @foreach($this->products as $menu)
             <div class="card-menu" wire:key="produk-{{ $menu->id }}">
-                <div class="bungkus-gambar" style="position: relative;">
+                <div class="bungkus-gambar">
                     <img src="{{ asset('storage/' . $menu->photo) }}" alt="{{ $menu->name }}"
                          style="width: 100%; height: 100%; object-fit: cover; border-radius: 10px;">
-                    <button type="button" class="btn-plus" style="position: absolute; top: 10px; right: 10px; z-index: 99;"
-                            wire:click="addToCart({{ $menu->id }})">+</button>
                 </div>
                 <div class="bungkus-info">
                     <p class="nama-menu">{{ $menu->name }}</p>
                     <p class="harga-menu">Rp {{ number_format($menu->price, 0, ',', '.') }}</p>
                 </div>
+                <button type="button" class="btn-tambah" wire:click="addToCart({{ $menu->id }})">
+                    <i class="bx bx-plus"></i> Tambah
+                </button>
             </div>
             @endforeach
         </div>

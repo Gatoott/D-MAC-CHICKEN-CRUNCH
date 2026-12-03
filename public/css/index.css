@@ -132,16 +132,19 @@ nav img {
     width: 170px;
     box-sizing: border-box;
     box-shadow: 0 4px 8px rgba(0,0,0,0.03);
+    display: flex;
+    flex-direction: column;
 }
 
 .bungkus-gambar {
     background-color: #fceaea; /* Pink muda */
     border-radius: 12px;
     height: 140px;
-    position: relative; /* Patokan tombol plus */
+    position: relative;
     display: flex; 
     justify-content: center;
     align-items: center;
+    overflow: hidden;
 }
 
 .icon-placeholder {
@@ -149,33 +152,14 @@ nav img {
     color: #f5baba;
 }
 
-/* Tombol Plus Kuning */
-.btn-plus {
-    position: absolute;
-    top: 8px;
-    right: 8px;
-    background-color: #fbc02d;
-    color: #4a4a4a;
-    border: none;
-    border-radius: 50%;
-    width: 32px;
-    height: 32px;
-    font-size: 18px;
-    font-weight: bold;
-    cursor: pointer;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.15);
-}
-
-.btn-plus:hover {
-    background-color: #f9a825;
-}
-
 /* Teks Info Menu */
 .bungkus-info {
     margin-top: 12px;
+    margin-bottom: 12px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
 }
 
 .nama-menu {
@@ -191,6 +175,34 @@ nav img {
     font-size: 14px;
     font-weight: 700;
     color: #a81a1a;
+}
+
+/* Tombol Tambah di Bawah Kartu Menu */
+.btn-tambah {
+    width: 100%;
+    margin-top: auto;
+    background-color: #fbc02d;
+    color: #4a4a4a;
+    border: none;
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-family: "Poppins", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.btn-tambah:hover {
+    background-color: #f9a825;
+}
+
+.btn-tambah:active {
+    transform: scale(0.98);
 }
 
 /* ================= PANEL PESANAN (KANAN) ================= */
