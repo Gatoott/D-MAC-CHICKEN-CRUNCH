@@ -56,6 +56,7 @@
         document.addEventListener('DOMContentLoaded', updateRealtimeClock);
     </script>
 
+    <script src="{{ asset('js/kasir.js') }}?v={{ filemtime(public_path('js/kasir.js')) }}"></script>
     @livewireScripts
 </body>
 </html>
