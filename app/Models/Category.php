@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 
-#[Fillable(['name', 'description', 'status'])]
+#[Fillable(['name', 'slug', 'description', 'status'])]
 class Category extends Model
 {
     protected static function booted(): void

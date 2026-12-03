@@ -16,33 +16,45 @@ class TransactionSeeder extends Seeder
         $products = Product::all();
 
         if ($kasirs->isEmpty() || $products->isEmpty()) {
-            $this->command->warn('User atau Product masih kosong. Jalankan seeder User/Product dulu.');
             return;
         }
 
-        $jumlahTransaksi = 20;
-        $metodePembayaran = ['cash', 'qris', 'debit'];
+        // Hindari duplikasi jika data dummy transaksi sudah ada
+        if (Transaction::where('kode_transaksi', 'like', 'TRX-DMY-%')->exists()) {
+            return;
+        }
 
-        for ($i = 1; $i <= $jumlahTransaksi; $i++) {
-            $tanggal = fake()->dateTimeBetween('-30 days', 'now');
+        $metodePembayaran = ['cash', 'qris', 'midtrans'];
+        $daysOffsets = [6, 6, 5, 5, 4, 4, 4, 3, 3, 2, 2, 2, 1, 1, 1, 0, 0, 0, 0, 0];
+
+        foreach ($daysOffsets as $index => $daysAgo) {
+            $sequence = $index + 1;
+            $tanggal = now('Asia/Jakarta')
+                ->subDays($daysAgo)
+                ->setTime(random_int(9, 20), random_int(0, 59), random_int(0, 59));
+
+            $metode = $metodePembayaran[array_rand($metodePembayaran)];
+            $status = ($metode === 'midtrans' && $sequence % 5 === 0)
+                ? Transaction::STATUS_PENDING
+                : Transaction::STATUS_SETTLEMENT;
 
             $transaction = Transaction::create([
-                'kode_transaksi' => 'TRX-' . $tanggal->format('Ymd') . '-' . str_pad($i, 4, '0', STR_PAD_LEFT),
+                'kode_transaksi' => 'TRX-DMY-' . $tanggal->format('Ymd') . '-' . str_pad((string) $sequence, 3, '0', STR_PAD_LEFT),
                 'user_id' => $kasirs->random()->id,
                 'total' => 0,
-                'metode_pembayaran' => fake()->randomElement($metodePembayaran),
+                'metode_pembayaran' => $metode,
+                'status' => $status,
                 'created_at' => $tanggal,
                 'updated_at' => $tanggal,
             ]);
 
-            $itemCount = rand(1, 5);
+            $itemCount = random_int(1, 4);
             $randomProducts = $products->random(min($itemCount, $products->count()));
-
-            $total = 0;
+            $subtotalTransaksi = 0;
 
             foreach ($randomProducts as $product) {
-                $qty = rand(1, 3);
-                $harga = $product->price; 
+                $qty = random_int(1, 3);
+                $harga = $product->price;
                 $subtotal = $qty * $harga;
 
                 TransactionItem::create([
@@ -55,12 +67,15 @@ class TransactionSeeder extends Seeder
                     'updated_at' => $tanggal,
                 ]);
 
-                $total += $subtotal;
+                $subtotalTransaksi += $subtotal;
             }
 
-            $transaction->update(['total' => $total]);
+            // Sertakan pajak 10% sesuai logika kasir
+            $totalDenganPajak = $subtotalTransaksi + ($subtotalTransaksi * 0.10);
+            $transaction->update([
+                'total' => $totalDenganPajak,
+                'updated_at' => $tanggal,
+            ]);
         }
-
-        $this->command->info("{$jumlahTransaksi} transaksi dummy berhasil dibuat.");
     }
 }
