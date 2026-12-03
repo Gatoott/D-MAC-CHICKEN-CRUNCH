@@ -5,6 +5,7 @@ use App\Models\Product;
 use App\Models\Category;
 use App\Models\Transaction;
 use App\Models\TransactionItem;
+use App\Models\User;
 use App\Services\MidtransService;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
@@ -75,7 +76,7 @@ new class extends Component {
 
             $totalAkhir = $subtotal + ($subtotal * 0.10);
             $kodeTransaksi = 'TRX-' . now('Asia/Jakarta')->format('YmdHis') . '-' . random_int(100, 999);
-            $userId = Auth::id() ?? 1;
+            $userId = Auth::id() ?? User::where('role', 'kasir')->value('id') ?? User::value('id');
 
             $transaction = DB::transaction(function () use ($kodeTransaksi, $userId, $totalAkhir, $validatedItems) {
                 $trx = Transaction::create([

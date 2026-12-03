@@ -22,20 +22,22 @@
         <img src="{{ asset('img/DmacLogo.png') }}" alt="Logo">
         <div class="bungkus-teks">
             <p class="teks1">D'mac Chicken Crunch</p>
-            <p class="teks2">{{ Auth::user()->name ?? 'Kasir' }} - Soreang</p>
+            <p class="teks2">{{ Auth::user()?->username ?? 'Kasir' }} - Soreang</p>
         </div>
 
-        <div class="realtime-clock" style="margin-left: auto; margin-right: 15px; font-weight: 600; color: #2d3748; display: flex; align-items: center; gap: 6px; font-size: 14px; background: #ffffff; padding: 6px 14px; border-radius: 8px; border: 1px solid #e2e8f0; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+        <div class="realtime-clock" style="margin-left: auto; margin-right: @auth 15px @else 0 @endauth; font-weight: 600; color: #2d3748; display: flex; align-items: center; gap: 6px; font-size: 14px; background: #ffffff; padding: 6px 14px; border-radius: 8px; border: 1px solid #e2e8f0; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
             <i class='bx bx-time-five' style="font-size: 18px; color: #d62828;"></i>
             <span id="live-clock-time">--:--:-- WIB</span>
         </div>
 
-        <form action="{{  route('logout-kasir') }}" method="post" style="margin-left: 0">
+        @auth
+        <form action="{{ route('logout-kasir') }}" method="post" style="margin-left: 0">
             @csrf
             <button type="submit" class="btn-logout">
                 <i class="bx bx-log-out"></i> Logout
             </button>
         </form>
+        @endauth
     </nav>
 
     {{ $slot }}
